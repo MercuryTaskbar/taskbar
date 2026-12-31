@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercury Taskbar: стеклянная панель задач для Windows</title>
+<meta name="description" content="Mercury Taskbar меняет вид панели задач и меню «Пуск» в Windows 10 и 11: стекло, узоры, свои значки и виджеты. Бесплатно, без установки.">
+<meta property="og:title" content="Mercury Taskbar: стеклянная панель задач для Windows">
+<meta property="og:description" content="Стекло, узоры, свои значки и виджеты. Бесплатно, без установки.">
+<meta name="theme-color" content="#070d26">
+<link rel="icon" href="favicon.ico">
+<style>
+:root {
+  --night: #070d26;
+  --snow: #eef4fc;
+  --mist: #b9c8e2;
+  --lamp: #ffc65c;
+  --lamp-hot: #ffd68a;
+  --ink: #1c1505;
+  --glass: rgba(9, 17, 46, .62);
+  --edge: rgba(214, 230, 255, .2);
+  --display: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --text: "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); -webkit-text-size-adjust: 100%; }
+body { color: var(--snow); font: 400 17px/1.55 var(--text); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(7, 13, 38, .86) 0%, rgba(7, 13, 38, .72) 42%, rgba(7, 13, 38, .22) 78%),
+    url(night.jpg) center bottom / cover no-repeat;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+
+.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: clamp(18px, 4vw, 40px); }
+header { padding-block: 26px 10px; }
+.logo { display: inline-flex; align-items: center; gap: 12px; font: 600 21px/1 var(--display); text-decoration: none; }
+.logo img { width: 38px; height: 38px; display: block; }
+
+main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; padding-block: 26px 44px; }
+h1 { font: 700 clamp(38px, 4.9vw, 66px)/1.02 var(--display); letter-spacing: -.012em; text-wrap: balance; }
+.lead { margin-top: 20px; font-size: 19px; color: #dbe5f6; max-width: 33em; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 30px; }
+.button { display: inline-block; padding: 16px 28px 17px; border-radius: 12px; background: var(--lamp); color: var(--ink); font: 600 19px/1.2 var(--display); text-decoration: none; box-shadow: 0 0 44px rgba(255, 198, 92, .3); transition: background .15s; }
+.button:hover { background: var(--lamp-hot); }
+.button:active { transform: translateY(1px); }
+.size { color: var(--mist); font-size: 15px; line-height: 1.4; }
+.notes { margin-top: 30px; display: grid; gap: 14px; max-width: 34em; color: var(--mist); font-size: 15px; }
+.notes b { color: var(--snow); font-weight: 600; }
+
+.show { display: grid; gap: 18px; }
+.card { background: var(--glass); border: 1px solid var(--edge); border-radius: 18px; overflow: hidden; }
+.scene { position: relative; aspect-ratio: 1360 / 420; }
+.scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; opacity: 0; transition: opacity .45s; }
+.scene img.on { opacity: 1; }
+.app { display: block; width: 100%; height: auto; aspect-ratio: 1160 / 640; object-fit: cover; object-position: top; }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px; }
+.pick button { appearance: none; border: 0; border-radius: 9px; padding: 9px 13px 10px; background: transparent; color: var(--mist); font: 400 15px/1.2 var(--text); cursor: pointer; transition: background .15s, color .15s; }
+.pick button:hover { background: rgba(214, 230, 255, .1); color: var(--snow); }
+.pick button[aria-pressed="true"] { background: rgba(214, 230, 255, .18); color: #fff; }
+
+footer { background: rgba(7, 13, 38, .8); border-top: 1px solid var(--edge); font-size: 14px; color: var(--mist); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; padding-block: 15px; }
+footer .end { margin-left: auto; }
+
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr); padding-top: 18px; }
+  body::before { background: linear-gradient(180deg, rgba(7, 13, 38, .84), rgba(7, 13, 38, .6)), url(night.jpg) 30% bottom / cover no-repeat; }
+  .scene { aspect-ratio: 1360 / 560; }
+  footer .end { margin-left: 0; }
+}
+@media (max-width: 480px) {
+  .button { width: 100%; text-align: center; }
+  .lead { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="./"><img src="logo.png" alt="" width="38" height="38">Mercury Taskbar</a>
+</header>
+
+<main class="wrap">
+  <section>
+    <h1>Сделай панель задач стеклянной</h1>
+    <p class="lead">Mercury Taskbar меняет вид панели и меню «Пуск» в Windows: 27 готовых стилей, 15 виджетов, свои значки и узоры. Нажимаешь на стиль, и он сразу на экране.</p>
+    <div class="get">
+      <a class="button" href="MercuryTaskbar.exe" download>Скачать для Windows</a>
+      <p class="size">Windows 10 и 11, 2 МБ<br>Версия 3.0.4, бесплатно</p>
+    </div>
+    <div class="notes">
+      <p><b>Ставить ничего не нужно.</b> Скачай файл и открой его. Mercury Taskbar будет жить возле часов.</p>
+      <p><b>Вернуть всё назад легко.</b> В окне есть кнопка «Как было до приложения», она возвращает прежнюю панель.</p>
+      <p><b>Если Windows покажет синее окно.</b> У файла пока нет цифровой подписи, поэтому система может предупредить о неизвестном издателе. Нажми «Подробнее», затем «Выполнить в любом случае».</p>
+    </div>
+  </section>
+
+  <section class="show" aria-label="Как это выглядит">
+    <div class="card">
+      <div class="scene" id="scene"></div>
+      <div class="pick" id="styles" role="group" aria-label="Стиль панели"></div>
+    </div>
+    <div class="card">
+      <img class="app" id="app" src="app-style.jpg" width="1160" height="800" alt="Окно Mercury Taskbar: выбор стиля панели">
+      <div class="pick" id="pages" role="group" aria-label="Раздел приложения"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Без рекламы и регистрации</span>
+    <span>Интернет нужен только виджету погоды</span>
+    <span class="end">© 2026 Mercury Taskbar</span>
+  </div>
+</footer>
+
+<script>
+const styles = [['glass', 'Жидкое стекло'], ['plain', 'Обычная'], ['garland', 'Гирлянда'], ['violet', 'Цветное стекло'], ['sunset', 'Закат']];
+const pages = [['style', 'Стили', 'выбор стиля панели'], ['menu', 'Меню «Пуск»', 'оформление меню «Пуск»'], ['widgets', 'Виджеты', 'настройка виджетов']];
+const scene = document.getElementById('scene'), app = document.getElementById('app');
+
+function group(box, list, choose) {
+  const all = list.map(([id, name], n) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = name;
+    b.onclick = () => { stop(); pick(n); };
+    box.append(b); return b;
+  });
+  const pick = n => { all.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); choose(n); };
+  return pick;
+}
+
+const bars = styles.map(([id, name]) => {
+  const i = new Image(); i.src = `bar-${id}.jpg`; i.alt = `Панель задач в стиле «${name}»`;
+  scene.append(i); return i;
+});
+let now = 0, timer = 0;
+const stop = () => clearInterval(timer);
+const showBar = group(document.getElementById('styles'), styles, n => { now = n; bars.forEach((i, k) => { i.classList.toggle('on', k === n); i.setAttribute('aria-hidden', k !== n); }); });
+const showPage = group(document.getElementById('pages'), pages, n => { app.src = `app-${pages[n][0]}.jpg`; app.alt = `Окно Mercury Taskbar: ${pages[n][2]}`; });
+showBar(0); showPage(0);
+
+// Стили листаются сами, пока посетитель не выбрал свой
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (!document.hidden) showBar((now + 1) % styles.length); }, 3200);
+</script>
+</body>
+</html>
