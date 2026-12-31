@@ -4,148 +4,221 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mercury Taskbar: стеклянная панель задач для Windows</title>
-<meta name="description" content="Mercury Taskbar меняет вид панели задач и меню «Пуск» в Windows 10 и 11: стекло, узоры, свои значки и виджеты. Бесплатно, без установки.">
+<meta name="description" content="Mercury Taskbar меняет вид панели задач и меню «Пуск» в Windows 10 и 11: стекло, металл, свои значки и виджеты. Бесплатно, без установки.">
 <meta property="og:title" content="Mercury Taskbar: стеклянная панель задач для Windows">
-<meta property="og:description" content="Стекло, узоры, свои значки и виджеты. Бесплатно, без установки.">
-<meta name="theme-color" content="#070d26">
+<meta property="og:description" content="Стекло, металл, свои значки и виджеты. Бесплатно, без установки.">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
 <style>
 :root {
-  --night: #070d26;
-  --snow: #eef4fc;
-  --mist: #b9c8e2;
-  --lamp: #ffc65c;
-  --lamp-hot: #ffd68a;
-  --ink: #1c1505;
-  --glass: rgba(9, 17, 46, .62);
-  --edge: rgba(214, 230, 255, .2);
-  --display: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
-  --text: "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, sans-serif;
+  --black: #000;
+  --white: #fff;
+  --soft: #a4a8ae;
+  --line: rgba(255, 255, 255, .14);
+  --ice: #a9e1ff;
+  --ice-deep: #5fbcf5;
+  --side: max(20px, 5vw, (min(100vw, 1920px) - 1600px) / 2);
 }
-* { box-sizing: border-box; margin: 0; }
-html { background: var(--night); -webkit-text-size-adjust: 100%; }
-body { color: var(--snow); font: 400 17px/1.55 var(--text); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1;
-  background:
-    linear-gradient(90deg, rgba(7, 13, 38, .86) 0%, rgba(7, 13, 38, .72) 42%, rgba(7, 13, 38, .22) 78%),
-    url(night.jpg) center bottom / cover no-repeat;
-}
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { background: var(--black); color-scheme: dark; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { color: var(--white); font: 400 17px/1.55 Onest, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; }
+h1, h2 { font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(40px, 5.3vw, 92px); line-height: 1; }
+h2 { font-size: clamp(34px, 4.2vw, 64px); line-height: 1.04; }
+.wide { max-width: 1920px; margin-inline: auto; padding-inline: var(--side); }
 
-.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: clamp(18px, 4vw, 40px); }
-header { padding-block: 26px 10px; }
-.logo { display: inline-flex; align-items: center; gap: 12px; font: 600 21px/1 var(--display); text-decoration: none; }
-.logo img { width: 38px; height: 38px; display: block; }
+/* Первый экран: настоящий рабочий стол, а внизу настоящая панель */
+.hero { position: relative; max-width: 1920px; margin-inline: auto; }
+.desk { position: relative; aspect-ratio: 1920 / 1000; overflow: hidden; }
+.desk .wall { width: 100%; height: 100%; }
+.desk::after { content: ""; position: absolute; inset: 0 40% 11% 0; background: linear-gradient(90deg, rgba(0, 0, 0, .86) 45%, rgba(0, 0, 0, 0)); -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.bars { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 1920 / 110; }
+.bars img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .4s; }
+.bars img.on { opacity: 1; }
+header { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: clamp(16px, 2.2vw, 34px) var(--side); }
+.logo { display: inline-flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
+.logo img { width: 36px; height: 36px; }
+nav { display: flex; gap: 30px; font-size: 16px; }
+nav a { color: var(--soft); text-decoration: none; padding-block: 10px; transition: color .2s; }
+nav a:hover { color: var(--white); }
+.pitch { position: absolute; z-index: 1; left: var(--side); top: 47%; transform: translateY(-50%); width: min(54%, 900px); }
+.pitch p.lead { margin-top: clamp(16px, 1.6vw, 26px); font-size: clamp(17px, 1.25vw, 21px); line-height: 1.5; color: #d3d6da; max-width: 28em; }
 
-main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; padding-block: 26px 44px; }
-h1 { font: 700 clamp(38px, 4.9vw, 66px)/1.02 var(--display); letter-spacing: -.012em; text-wrap: balance; }
-.lead { margin-top: 20px; font-size: 19px; color: #dbe5f6; max-width: 33em; }
-.get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 30px; }
-.button { display: inline-block; padding: 16px 28px 17px; border-radius: 12px; background: var(--lamp); color: var(--ink); font: 600 19px/1.2 var(--display); text-decoration: none; box-shadow: 0 0 44px rgba(255, 198, 92, .3); transition: background .15s; }
-.button:hover { background: var(--lamp-hot); }
-.button:active { transform: translateY(1px); }
-.size { color: var(--mist); font-size: 15px; line-height: 1.4; }
-.notes { margin-top: 30px; display: grid; gap: 14px; max-width: 34em; color: var(--mist); font-size: 15px; }
-.notes b { color: var(--snow); font-weight: 600; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: clamp(24px, 2.4vw, 40px); }
+.button { position: relative; isolation: isolate; display: inline-block; padding: 18px 32px 19px; border-radius: 999px; background: linear-gradient(180deg, #dcf4ff, var(--ice) 45%, #86d0fb); color: #04141f; font-size: 18px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; text-decoration: none; transition: transform .2s; }
+.button::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; box-shadow: 0 0 26px 2px rgba(120, 205, 255, .75), 0 0 90px 14px rgba(95, 188, 245, .5); animation: breathe 3.6s ease-in-out infinite alternate; }
+.button:hover { transform: translateY(-2px); }
+.button:active { transform: none; }
+@keyframes breathe { from { opacity: .5; } to { opacity: 1; } }
+.meta { color: var(--soft); font-size: 15px; line-height: 1.45; }
 
-.show { display: grid; gap: 18px; }
-.card { background: var(--glass); border: 1px solid var(--edge); border-radius: 18px; overflow: hidden; }
-.scene { position: relative; aspect-ratio: 1360 / 420; }
-.scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; opacity: 0; transition: opacity .45s; }
-.scene img.on { opacity: 1; }
-.app { display: block; width: 100%; height: auto; aspect-ratio: 1160 / 640; object-fit: cover; object-position: top; }
-.pick { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px; }
-.pick button { appearance: none; border: 0; border-radius: 9px; padding: 9px 13px 10px; background: transparent; color: var(--mist); font: 400 15px/1.2 var(--text); cursor: pointer; transition: background .15s, color .15s; }
-.pick button:hover { background: rgba(214, 230, 255, .1); color: var(--snow); }
-.pick button[aria-pressed="true"] { background: rgba(214, 230, 255, .18); color: #fff; }
+.try { display: flex; align-items: center; justify-content: center; gap: 10px 26px; padding: 22px var(--side) 0; }
+.pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.pick button { appearance: none; min-height: 44px; border: 1px solid transparent; border-radius: 999px; padding: 0 18px; background: transparent; color: var(--soft); font-size: 16px; cursor: pointer; transition: background .2s, color .2s; }
+.pick button:hover { color: var(--white); }
+.pick button[aria-pressed="true"] { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: var(--white); }
 
-footer { background: rgba(7, 13, 38, .8); border-top: 1px solid var(--edge); font-size: 14px; color: var(--mist); }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; padding-block: 15px; }
-footer .end { margin-left: auto; }
+section.part { padding-top: clamp(96px, 12vw, 190px); }
+.head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px 60px; align-items: end; }
+.head p { color: var(--soft); font-size: 18px; max-width: 32em; }
+
+/* Виджеты: те же картинки, что рисует приложение */
+.shelf { display: flex; flex-wrap: wrap; gap: 34px 14px; margin-top: clamp(36px, 4.5vw, 68px); padding: 0; list-style: none; }
+.shelf li { flex: 1 1 auto; }
+.shelf div { display: grid; place-items: center; height: 104px; padding-inline: 30px; border-radius: 26px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .035) 40%, rgba(255, 255, 255, .07)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); }
+.shelf img { height: 60px; width: auto; }
+.shelf span { display: block; margin-top: 12px; padding-left: 6px; color: var(--soft); font-size: 15px; }
+
+.window { margin-top: 26px; }
+.window img { width: 100%; height: auto; aspect-ratio: 2320 / 1600; border-radius: clamp(10px, 1.4vw, 20px); border: 1px solid var(--line); }
+.tabs { justify-content: flex-start; margin-top: clamp(28px, 3.4vw, 48px); margin-left: -8px; }
+
+/* Белая часть: что надо знать до скачивания */
+.facts { margin-top: clamp(96px, 12vw, 190px); background: var(--white); color: #000; color-scheme: light; }
+.facts .wide { padding-block: clamp(64px, 8vw, 130px); }
+.facts dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(28px, 4vw, 64px); margin-top: clamp(36px, 4.5vw, 68px); }
+.facts dt { font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+.facts dd { margin-top: 12px; color: #4a4d52; }
+
+.last { padding-block: clamp(84px, 10vw, 160px); text-align: center; }
+.last .get { justify-content: center; }
+.last .meta { text-align: left; }
+footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; padding-block: 24px; }
 
 @media (max-width: 900px) {
-  main { grid-template-columns: minmax(0, 1fr); padding-top: 18px; }
-  body::before { background: linear-gradient(180deg, rgba(7, 13, 38, .84), rgba(7, 13, 38, .6)), url(night.jpg) 30% bottom / cover no-repeat; }
-  .scene { aspect-ratio: 1360 / 560; }
-  footer .end { margin-left: 0; }
+  nav { display: none; }
+  .hero { display: flex; flex-direction: column; }
+  .pitch { position: static; transform: none; width: auto; padding: 104px var(--side) 0; }
+  .desk::after { display: none; }
+  .desk { order: 2; aspect-ratio: auto; height: clamp(300px, 74vw, 560px); margin-top: 10px; }
+  .desk .wall, .bars { left: 50%; right: auto; width: 1000px; max-width: none; margin-left: -500px; }
+  .desk .wall { position: absolute; bottom: 0; height: auto; aspect-ratio: 1920 / 1000; }
+  .try { order: 3; padding-top: 18px; }
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .facts dl { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 480px) {
-  .button { width: 100%; text-align: center; }
-  .lead { font-size: 18px; }
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .get .button { width: 100%; text-align: center; }
+  .try { justify-content: flex-start; }
+  .try .pick { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: calc(var(--side) * -1); padding-inline: var(--side); scrollbar-width: none; }
+  .pick button { flex: none; }
+  .shelf { gap: 24px 10px; }
+  .shelf div { height: 82px; padding-inline: 18px; border-radius: 22px; }
+  .shelf img { height: auto; max-height: 46px; }
+  .last .meta { text-align: center; width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<header class="wrap">
-  <a class="logo" href="./"><img src="logo.png" alt="" width="38" height="38">Mercury Taskbar</a>
-</header>
 
-<main class="wrap">
-  <section>
-    <h1>Сделай панель задач стеклянной</h1>
-    <p class="lead">Mercury Taskbar меняет вид панели и меню «Пуск» в Windows: 23 готовых стиля, 15 виджетов, свои значки и узоры. Нажимаешь на стиль, и он сразу на экране.</p>
+<div class="hero">
+  <header>
+    <a class="logo" href="./"><img src="logo.png" alt="" width="36" height="36">Mercury Taskbar</a>
+    <nav aria-label="Разделы">
+      <a href="#widgets">Виджеты</a>
+      <a href="#app">Приложение</a>
+      <a href="#know">Перед скачиванием</a>
+    </nav>
+  </header>
+  <div class="pitch">
+    <h1>Панель задач из&nbsp;жидкого стекла</h1>
+    <p class="lead">Mercury Taskbar меняет вид панели и меню «Пуск» в Windows. Выбираешь стиль, и он сразу на экране.</p>
     <div class="get">
       <a class="button" href="MercuryTaskbar.exe" download>Скачать для Windows</a>
-      <p class="size">Windows 10 и 11, 2 МБ<br>Версия 3.0.5, бесплатно</p>
+      <p class="meta">Windows 10 и 11, 2 МБ<br>Версия 3.0.6, бесплатно</p>
     </div>
-    <div class="notes">
-      <p><b>Ставить ничего не нужно.</b> Скачай файл и открой его. Mercury Taskbar будет жить возле часов.</p>
-      <p><b>Вернуть всё назад легко.</b> В окне есть кнопка «Как было до приложения», она возвращает прежнюю панель.</p>
-      <p><b>Если Windows покажет синее окно.</b> У файла пока нет цифровой подписи, поэтому система может предупредить о неизвестном издателе. Нажми «Подробнее», затем «Выполнить в любом случае».</p>
+  </div>
+  <div class="desk">
+    <img class="wall" src="wall.jpg" alt="Тёмный рабочий стол Windows" width="1920" height="1000">
+    <div class="bars" id="bars"></div>
+  </div>
+  <div class="try"><div class="pick" id="styles" role="group" aria-label="Стиль панели"></div></div>
+</div>
+
+<main>
+  <section class="part wide" id="widgets">
+    <div class="head">
+      <h2>Полезное прямо на панели</h2>
+      <p>15 виджетов: музыка, погода, часы, нагрузка и другие. Включай только те, что нужны, у многих есть несколько видов.</p>
+    </div>
+    <ul class="shelf" id="shelf"></ul>
+  </section>
+
+  <section class="part wide" id="app">
+    <div class="head">
+      <h2>Всё настраивается в одном окне</h2>
+      <p>26 стилей панели, 19 стилей «Пуска», свои значки, форма, цвет и прозрачность. Любое изменение можно отменить.</p>
+    </div>
+    <div class="pick tabs" id="pages" role="group" aria-label="Раздел приложения"></div>
+    <div class="window"><img id="shot" src="app-style.jpg" width="2320" height="1600" loading="lazy" alt="Окно Mercury Taskbar: выбор стиля панели"></div>
+  </section>
+
+  <section class="facts" id="know">
+    <div class="wide">
+      <h2>Перед скачиванием</h2>
+      <dl>
+        <div><dt>Ставить ничего не нужно</dt><dd>Скачай файл и открой его. Приложение будет жить возле часов, без рекламы и регистрации.</dd></div>
+        <div><dt>Всё можно вернуть назад</dt><dd>Кнопка «Как было до приложения» возвращает прежнюю панель. Интернет нужен только виджету погоды.</dd></div>
+        <div><dt>Windows может переспросить</dt><dd>У файла пока нет цифровой подписи, поэтому может появиться синее окно о неизвестном издателе. Чтобы запустить, нажми «Подробнее», затем «Выполнить в любом случае».</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="show" aria-label="Как это выглядит">
-    <div class="card">
-      <div class="scene" id="scene"></div>
-      <div class="pick" id="styles" role="group" aria-label="Стиль панели"></div>
-    </div>
-    <div class="card">
-      <img class="app" id="app" src="app-style.jpg" width="1160" height="800" alt="Окно Mercury Taskbar: выбор стиля панели">
-      <div class="pick" id="pages" role="group" aria-label="Раздел приложения"></div>
+  <section class="last wide">
+    <h2>Попробуй на своей панели</h2>
+    <div class="get">
+      <a class="button" href="MercuryTaskbar.exe" download>Скачать для Windows</a>
+      <p class="meta">Windows 10 и 11, 2 МБ<br>Версия 3.0.6, бесплатно</p>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>Без рекламы и регистрации</span>
-    <span>Интернет нужен только виджету погоды</span>
-    <span class="end">© 2026 Mercury Taskbar</span>
-  </div>
-</footer>
+<footer><div class="wide"><span>© 2026 Mercury Taskbar</span><span>Для Windows 10 и 11</span></div></footer>
 
 <script>
-const styles = [['glass', 'Жидкое стекло'], ['plain', 'Обычная'], ['garland', 'Гирлянда'], ['violet', 'Цветное стекло'], ['sunset', 'Закат']];
-const pages = [['style', 'Стили', 'выбор стиля панели'], ['menu', 'Меню «Пуск»', 'оформление меню «Пуск»'], ['widgets', 'Виджеты', 'настройка виджетов']];
-const scene = document.getElementById('scene'), app = document.getElementById('app');
+{
+  const $ = id => document.getElementById(id);
+  const styles = [['mercury', 'Ртуть'], ['glass', 'Жидкое стекло'], ['ice', 'Синий лёд'], ['obsidian', 'Обсидиан'], ['drops', 'Дождь на стекле'], ['carbon', 'Карбон'], ['violet', 'Цветное стекло'], ['night', 'Полярная ночь'], ['garland', 'Гирлянда']];
+  const pages = [['style', 'Стили', 'выбор стиля панели'], ['menu', 'Меню «Пуск»', 'оформление меню «Пуск»'], ['widgets', 'Виджеты', 'настройка виджетов']];
+  const widgets = [['music0', 'Песня', 801], ['weather0', 'Погода', 0], ['clock2', 'Часы', 0], ['system1', 'Нагрузка', 0], ['countdown0', 'Обратный отсчёт', 0], ['sound0', 'Живой звук', 0], ['pet0', 'Питомец', 0], ['world0', 'Время в другом городе', 0], ['volume1', 'Громкость', 0], ['net0', 'Интернет', 0], ['timer0', 'Таймер', 0], ['tools0', 'Быстрые кнопки', 0], ['note0', 'Заметка', 0], ['bin1', 'Корзина', 0]];
 
-function group(box, list, choose) {
-  const all = list.map(([id, name], n) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.textContent = name;
-    b.onclick = () => { stop(); pick(n); };
-    box.append(b); return b;
+  $('shelf').innerHTML = widgets.map(([id, name]) => `<li><div><img src="w-${id}.png" alt="" loading="lazy"></div><span>${name}</span></li>`).join('');
+
+  let timer = 0;
+  const stop = () => clearInterval(timer);
+  const group = (box, list, choose) => {
+    const all = list.map(([, name], n) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = name;
+      b.onclick = () => { stop(); pick(n); };
+      box.append(b); return b;
+    });
+    const pick = n => { all.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); choose(n); };
+    return pick;
+  };
+
+  const bars = styles.map(([id, name]) => {
+    const i = new Image(1920, 110); i.src = `bar-${id}.jpg`; i.alt = `Панель задач в стиле «${name}»`;
+    $('bars').append(i); return i;
   });
-  const pick = n => { all.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); choose(n); };
-  return pick;
+  let now = 0;
+  const showBar = group($('styles'), styles, n => { now = n; bars.forEach((i, k) => { i.classList.toggle('on', k === n); i.setAttribute('aria-hidden', k !== n); }); });
+  const showPage = group($('pages'), pages, n => { $('shot').src = `app-${pages[n][0]}.jpg`; $('shot').alt = `Окно Mercury Taskbar: ${pages[n][2]}`; });
+  showBar(0); showPage(0);
+
+  // Стили меняются сами, пока посетитель не выбрал свой
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (!document.hidden && scrollY < innerHeight) showBar((now + 1) % styles.length); }, 3400);
 }
-
-const bars = styles.map(([id, name]) => {
-  const i = new Image(); i.src = `bar-${id}.jpg`; i.alt = `Панель задач в стиле «${name}»`;
-  scene.append(i); return i;
-});
-let now = 0, timer = 0;
-const stop = () => clearInterval(timer);
-const showBar = group(document.getElementById('styles'), styles, n => { now = n; bars.forEach((i, k) => { i.classList.toggle('on', k === n); i.setAttribute('aria-hidden', k !== n); }); });
-const showPage = group(document.getElementById('pages'), pages, n => { app.src = `app-${pages[n][0]}.jpg`; app.alt = `Окно Mercury Taskbar: ${pages[n][2]}`; });
-showBar(0); showPage(0);
-
-// Стили листаются сами, пока посетитель не выбрал свой
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (!document.hidden) showBar((now + 1) % styles.length); }, 3200);
 </script>
 </body>
 </html>
