@@ -8,6 +8,14 @@
 <meta property="og:title" content="Mercury Taskbar: стеклянная панель задач для Windows">
 <meta property="og:description" content="Стекло, металл, свои значки и виджеты. Бесплатно, без установки.">
 <meta name="theme-color" content="#000000">
+<script>
+// Сайт всегда открывается с самого верха: прошлое место не вспоминаем, а «#раздел» в адресе не оставляем
+history.scrollRestoration = 'manual';
+{
+  const clean = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
+  clean(); addEventListener('hashchange', clean);
+}
+</script>
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
